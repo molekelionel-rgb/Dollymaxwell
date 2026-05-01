@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dolly Maxwell | Official Store</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif;}
+    :root {--gold:#D4AF37; --black:#0a0a0a; --dark:#111;}
+    body {background:var(--black); color:#f5f5f5; line-height:1.6;}
+    header {padding:1rem 5%; display:flex; justify-content:space-between; align-items:center; background:var(--dark); position:sticky; top:0; z-index:1000;}
+    .logo {font-size:1.6rem; font-weight:700; letter-spacing:2px;}
+    .logo span {color:var(--gold);}
+    nav a {color:#f5f5f5; text-decoration:none; margin-left:1.5rem; font-weight:500; cursor:pointer;}
+    nav a:hover {color:var(--gold);}
+    .cart-icon {position:relative; cursor:pointer;}
+    .cart-count {position:absolute; top:-8px; right:-8px; background:var(--gold); color:#000; border-radius:50%; width:18px; height:18px; font-size:0.7rem; display:flex; align-items:center; justify-content:center; font-weight:700;}
+    .hero {padding:5rem 5%; text-align:center; background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)), url('https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1200') center/cover;}
+    .hero h1 {font-size:2.5rem; margin-bottom:1rem;}
+    .hero h1 span {color:var(--gold);}
+    .btn {display:inline-block; padding:0.8rem 2rem; background:var(--gold); color:#000; text-decoration:none; font-weight:700; border-radius:4px; border:none; cursor:pointer;}
+    .btn:hover {background:#b8960c;}
+    .btn-outline {background:transparent; border:2px solid var(--gold); color:var(--gold);}
+    section {padding:3rem 5%;}
+    h2 {font-size:2rem; margin-bottom:2rem; text-align:center;}
+    h2:after {content:''; display:block; width:60px; height:3px; background:var(--gold); margin:0.5rem auto;}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2rem; margin-top:2rem;}
+    .product {background:var(--dark); border-radius:8px; overflow:hidden;}
+    .product img {width:100%; height:350px; object-fit:cover; cursor:pointer;}
+    .product-body {padding:1.5rem;}
+    .product-body h3 {margin-bottom:0.5rem;}
+    .price {color:var(--gold); font-weight:700; font-size:1.3rem; margin:0.5rem 0;}
+    .sizes {display:flex; gap:0.5rem; margin:1rem 0;}
+    .sizes button {width:35px; height:35px; border:1px solid #444; background:transparent; color:#f5f5f5; cursor:pointer; border-radius:4px;}
+    .sizes button.active, .sizes button:hover {background:var(--gold); color:#000; border-color:var(--gold);}
+    .gallery-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem;}
+    .gallery-grid img {width:100%; height:250px; object-fit:cover; border-radius:8px; cursor:pointer; transition:transform 0.3s;}
+    .gallery-grid img:hover {transform:scale(1.05);}
+    .modal {display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; align-items:center; justify-content:center;}
+    .modal-content {background:var(--dark); padding:2rem; border-radius:8px; max-width:500px; width:90%; max-height:90vh; overflow-y:auto;}
+    .close {float:right; font-size:1.5rem; cursor:pointer;}
+    table {width:100%; border-collapse:collapse; margin:1rem 0;}
+    th, td {padding:0.8rem; text-align:left; border-bottom:1px solid #333;}
+    th {color:var(--gold);}
+    .cart-item {display:flex; justify-content:space-between; align-items:center; padding:1rem 0; border-bottom:1px solid #333;}
+    .cart-total {font-size:1.3rem; font-weight:700; text-align:right; margin:1rem 0;}
+    footer {background:#000; padding:3rem 5%; text-align:center;}
+    .whatsapp {position:fixed; bottom:20px; right:20px; background:#25D366; color:white; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; text-decoration:none; box-shadow:0 4px 10px rgba(0,0,0,.3); z-index:100;}
+    @media(max-width:768px){
+      header {flex-wrap:wrap; gap:1rem;}
+      nav {order:3; width:100%; text-align:center;}
+      nav a {margin:0 0.5rem; font-size:0.9rem;}
+      .hero h1 {font-size:2rem;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">DOLLY <span>MAXWELL</span></div>
+    <nav>
+      <a onclick="scrollToSection('shop')">Shop</a>
+      <a onclick="scrollToSection('gallery')">Gallery</a>
+      <a onclick="openModal('sizeGuide')">Size Guide</a>
+      <a onclick="scrollToSection('contact')">Contact</a>
+    </nav>
+    <div class="cart-icon" onclick="openModal('cart')">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>NEW DROP <span>LIVE</span></h1>
+    <p>Premium SA streetwear. Limited quantities. Ships nationwide.</p>
+    <button class="btn" onclick="scrollToSection('shop')">Shop Collection</button>
+  </section>
+
+  <section id="shop">
+    <h2>Shop The Drop</h2>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=600" alt="DM Hoodie">
+      <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=600" alt="DM Tee">
+      <img src="https://images.unsplash.com/photo-1591047139829-d91aec93cf26?q=80&w=600" alt="DM Jacket">
+      <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600" alt="DM Joggers">
+    </div>
+  </section>
+
+  <section id="contact" style="background:var(--dark); text-align:center;">
+    <h2>Contact & Orders</h2>
+    <p>Based in Gauteng, SA | Nationwide shipping R60</p>
+    <p style="margin:1rem 0;">Email: orders@dollymaxwell.co.za</p>
+    <button class="btn" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
+  </section>
+
+  <footer>
+    <p>© 2026 Dolly Maxwell. All rights reserved.</p>
+  </footer>
+
+  <!-- Size Guide Modal -->
+  <div id="sizeGuide" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('sizeGuide')">&times;</span>
+      <h2>Size Guide</h2>
+      <p>Measurements in cm. For oversized fit, size up.</p>
+      <table>
+        <tr><th>Size</th><th>Chest</th><th>Length</th><th>Waist</th></tr>
+        <tr><td>S</td><td>96-101</td><td>68</td><td>76-81</td></tr>
+        <tr><td>M</td><td>101-106</td><td>70</td><td>81-86</td></tr>
+        <tr><td>L</td><td>106-112</td><td>72</td><td>86-91</td></tr>
+        <tr><td>XL</td><td>112-117</td><td>74</td><td>91-96</td></tr>
+        <tr><td>XXL</td><td>117-122</td><td>76</td><td>96-101</td></tr>
+      </table>
+      <p><strong>Hoodies & Tees:</strong> Unisex fit<br><strong>Joggers:</strong> Check waist + length</p>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('cart')">&times;</span>
+      <h2>Your Cart</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total" id="cartTotal">Total: R0</div>
+      <button class="btn" style="width:100%" onclick="checkoutWhatsApp()">Checkout on WhatsApp</button>
+    </div>
+  </div>
+
+  <a href="https://wa.me/27609599607" class="whatsapp">💬</a>
+
+  <script>
+    const products = [
+      {id:1, name:"DM Signature Hoodie", price:750, img:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=600"},
+      {id:2, name:"DM Logo Tee", price:380, img:"https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=600"},
+      {id:3, name:"DM Track Joggers", price:650, img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600"}
+    ];
+    
+    let cart = [];
+    let selectedSizes = {};
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = products.map(p => `
+        <div class="product">
+          <img src="${p.img}" alt="${p.name}">
+          <div class="product-body">
+            <h3>${p.name}</h3>
+            <p class="price">R${p.price}</p>
+            <div class="sizes">
+              ${['S','M','L','XL','XXL'].map(s => 
+                `<button onclick="selectSize(${p.id},'${s}',this)">${s}</button>`
+              ).join('')}
+            </div>
+            <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectSize(pid, size, el) {
+      selectedSizes[pid] = size;
+      el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function addToCart(pid) {
+      if(!selectedSizes[pid]) { alert('Please select a size first'); return; }
+      const product = products.find(p=>p.id===pid);
+      cart.push({...product, size:selectedSizes[pid]});
+      updateCart();
+      openModal('cart');
+    }
+
+    function updateCart() {
+      document.getElementById('cartCount').textContent = cart.length;
+      const cartItems = document.getElementById('cartItems');
+      const total = cart.reduce((sum,item)=>sum+item.price,0);
+      
+      cartItems.innerHTML = cart.length ? cart.map((item,i) => `
+        <div class="cart-item">
+          <div>${item.name} - ${item.size}<br><strong>R${item.price}</strong></div>
+          <button class="btn-outline" onclick="removeFromCart(${i})">Remove</button>
+        </div>
+      `).join('') : '<p>Your cart is empty</p>';
+      
+      document.getElementById('cartTotal').textContent = `Total: R${total} + R60 shipping`;
+    }
+
+    function removeFromCart(i) {
+      cart.splice(i,1);
+      updateCart();
+    }
+
+    function checkoutWhatsApp() {
+      if(!cart.length) { alert('Cart is empty'); return; }
+      const total = cart.reduce((sum,item)=>sum+item.price,0) + 60;
+      const msg = `Hi Dolly Maxwell! I want to order:%0A%0A${cart.map(i=>`- ${i.name} (${i.size}) - R${i.price}`).join('%0A')}%0A%0AShipping: R60%0ATotal: R${total}%0A%0AMy details:`;
+      window.open(`https://wa.me/27XXXXXXXXX?text=${msg}`, '_blank');
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    function scrollToSection(id) { document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+    renderProducts();
+  </script>
+</body>
+</html>
